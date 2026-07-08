@@ -1,0 +1,3 @@
+[submodule "Taxonomy_dictionary"]
+	path = Taxonomy_dictionary
+	url = https://github.com/kbagge/Taxonomy_dictionary.git
