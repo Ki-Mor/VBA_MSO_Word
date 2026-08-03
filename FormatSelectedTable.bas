@@ -1,73 +1,77 @@
 Attribute VB_Name = "FormatSelectedTable"
+
+' ===================== PARAMÃˆTRES DE MISE EN FORME =====================
+' Regroupez ici toutes les valeurs Ã  adapter Ã  votre charte graphique.
+Const NOM_POLICE As String = "Calibri"              ' Ã  personnaliser
+Const TAILLE_POLICE_CORPS As Integer = 9            ' Ã  personnaliser
+Const TAILLE_POLICE_ENTETE As Integer = 10           ' Ã  personnaliser
+Const COULEUR_POLICE_CORPS As Long = 0               ' RGB(0,0,0) - Ã  personnaliser
+Const COULEUR_POLICE_ENTETE As Long = &HFFFFFF        ' RGB(255,255,255) - Ã  personnaliser
+Const COULEUR_FOND_ENTETE As Long = &H999900          ' RGB(0,153,153) - Ã  personnaliser
+Const COULEUR_BORDURE As Long = &HD9D9D9              ' RGB(217,217,217) - Ã  personnaliser
+Const EPAISSEUR_BORDURE As Long = 2                   ' wdLineWidth025pt - Ã  personnaliser
+' =========================================================================
+
 Sub FormatSelectedTable()
 
     Dim tbl As Table
     Dim cel As Cell
     Dim hdrRow As Row
     
-    ' Vérifie qu'un tableau est sélectionné
+    ' VÃ©rifie qu'un tableau est sÃ©lectionnÃ©
     If Not Selection.Information(wdWithInTable) Then
-        MsgBox "Veuillez sélectionner un tableau.", vbExclamation
+        MsgBox "Veuillez sÃ©lectionner un tableau.", vbExclamation
         Exit Sub
     End If
     
     Set tbl = Selection.Tables(1)
-    
-    ' Vérifie la présence de cellules fusionnées (fonction à implémenter si ce n'est pas déjà fait)
-    ' Remarque : Cette vérification n'est pas standard en VBA. Si "HasMergedCells" n'est pas une fonction
-    ' que vous avez définie, la macro peut planter ici. Je la conserve pour respecter votre structure.
-    ' If HasMergedCells(tbl) Then
-    '     MsgBox "Attention, la macro ne fonctionne pas avec les tableaux contenant des cellules fusionnées.", vbExclamation
-    '     Exit Sub
-    ' End If
-    
-    ' 1. Mise en forme générale
+     
+    ' 1. Mise en forme gÃ©nÃ©rale
     For Each cel In tbl.Range.Cells
         With cel.Range
-            .Font.Name = "Calibri"
-            .Font.Size = 9
+            .Font.Name = NOM_POLICE                          ' Ã  personnaliser
+            .Font.Size = TAILLE_POLICE_CORPS                  ' Ã  personnaliser
             .Font.Bold = False
-            .Font.Color = RGB(0, 0, 0)
+            .Font.Color = COULEUR_POLICE_CORPS                ' Ã  personnaliser
             .Shading.BackgroundPatternColor = wdColorAutomatic
             .ParagraphFormat.Alignment = wdAlignParagraphCenter
         End With
         cel.VerticalAlignment = wdCellAlignVerticalCenter
     Next cel
     
-    ' 2. Ligne d'en-tête
+    ' 2. Ligne d'en-tÃªte
     Set hdrRow = tbl.Rows(1)
     For Each cel In hdrRow.Cells
         With cel.Range
-            .Font.Name = "Calibri"
-            .Font.Size = 10
+            .Font.Name = NOM_POLICE                          ' Ã  personnaliser
+            .Font.Size = TAILLE_POLICE_ENTETE                 ' Ã  personnaliser
             .Font.Bold = True
-            .Font.Color = RGB(255, 255, 255)
-            .Shading.BackgroundPatternColor = RGB(0, 153, 153)
+            .Font.Color = COULEUR_POLICE_ENTETE               ' Ã  personnaliser
+            .Shading.BackgroundPatternColor = COULEUR_FOND_ENTETE ' Ã  personnaliser
             .ParagraphFormat.Alignment = wdAlignParagraphCenter
         End With
         cel.VerticalAlignment = wdCellAlignVerticalCenter
     Next cel
     
-    ' Répétition de la ligne d'en-tête
+    ' RÃ©pÃ©tition de la ligne d'en-tÃªte
     hdrRow.HeadingFormat = True
     
     ' 3. Bordures
     With tbl.Borders
         .Enable = True
-        .OutsideColor = RGB(217, 217, 217)
-        .InsideColor = RGB(217, 217, 217)
-        .OutsideLineWidth = wdLineWidth025pt
-        .InsideLineWidth = wdLineWidth025pt
+        .OutsideColor = COULEUR_BORDURE                       ' Ã  personnaliser
+        .InsideColor = COULEUR_BORDURE                        ' Ã  personnaliser
+        .OutsideLineWidth = EPAISSEUR_BORDURE                 ' Ã  personnaliser
+        .InsideLineWidth = EPAISSEUR_BORDURE                  ' Ã  personnaliser
     End With
     
     ' 4. Ajustement automatique
     tbl.AutoFitBehavior wdAutoFitWindow
     
-    MsgBox "Mise en forme appliquée au tableau sélectionné.", vbInformation
-
+    MsgBox "Mise en forme appliquÃ©e au tableau sÃ©lectionnÃ©.", vbInformation
 End Sub
 
-' Fonction pour détecter les cellules fusionnées
+' Fonction pour dÃ©tecter les cellules fusionnÃ©es
 Function HasMergedCells(tbl As Table) As Boolean
     Dim c As Cell
     For Each c In tbl.Range.Cells
@@ -79,4 +83,3 @@ Function HasMergedCells(tbl As Table) As Boolean
     Next c
     HasMergedCells = False
 End Function
-
