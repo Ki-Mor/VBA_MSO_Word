@@ -9,3 +9,6 @@
 # la correspondance est déjà insensible à la casse, le motif ci-dessous
 # force également l'insensibilité sur les systèmes sensibles à la casse comme Linux)
 *[Ii][Nn][Gg][Ee][Rr][Oo][Pp]*
+
+# Fichiers exclus individuellement
+habitat.bas
