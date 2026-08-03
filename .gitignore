@@ -1,1 +1,11 @@
+# Fichiers de raccourci Internet Windows (ex. liens vers des pages d'aide Microsoft)
+*.url
 
+# Fichiers d'export de personnalisation du ruban Office
+*.exportedUI
+
+# Fichiers contenant "ingerop" dans leur nom, insensible à la casse
+# (note : Git applique la casse du système de fichiers ; sur Windows/macOS
+# la correspondance est déjà insensible à la casse, le motif ci-dessous
+# force également l'insensibilité sur les systèmes sensibles à la casse comme Linux)
+*[Ii][Nn][Gg][Ee][Rr][Oo][Pp]*
