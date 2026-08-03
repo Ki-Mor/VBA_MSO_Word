@@ -92,6 +92,7 @@ Le fichier contient aussi une fonction utilitaire `HasMergedCells` (détection d
 Il s'agit d'une des mise en forme classique utilisée dans mes rapports, il est encouragée de modifier les valeurs pour correspondre à chaque usage personnel.
 
 **Utilisation :** sélectionner (ou placer le curseur dans) le tableau à mettre en forme, puis lancer la macro.
+
 **Limite connue :** Il n'est pas recommandé d'utiliser cette macro sur de grands tableaux, le temps d'exécution est fortement rallongé et le risque d'un plantage augmente.
 
 
