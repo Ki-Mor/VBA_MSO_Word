@@ -14,6 +14,9 @@ Collection de macros VBA destinées à Microsoft Word, principalement conçues p
   - [FormatLatin — Italique automatique des noms latins](#formatlatin--italique-automatique-des-noms-latins)
   - [FormatSelectedTable — Mise en forme standardisée d'un tableau](#formatselectedtable--mise-en-forme-standardisée-dun-tableau)
   - [ExportToPDF — Export PDF avec options](#exporttopdf--export-pdf-avec-options)
+  - [NaviguerTabOuFig — Navigation entre tableaux et figures](#naviguertabouefig--navigation-entre-tableaux-et-figures)
+  - [InsererSectionCarte — Insertion d'une section carte A3](#inserersectioncarte--insertion-dune-section-carte-a3)
+  - [Dictionnaire personnalisé](#dictionnaire-personnalisé)
 - [Structure du dépôt](#structure-du-dépôt)
 - [Limitations connues](#limitations-connues)
 - [Licence](#licence)
@@ -109,6 +112,32 @@ Exporte le document actif en PDF avec un contrôle simple à l'utilisateur :
 
 **Utilisation :** ouvrir le document à exporter, lancer la macro `ExportToPDF_WithOption`, cocher/décocher l'option souhaitée, valider, puis choisir l'emplacement du fichier PDF.
 
+### NaviguerTabOuFig — Navigation entre tableaux et figures
+
+**Fichier :** `NaviguerTabOuFig.bas` · **Module VBA :** `SwitchTabOrPic`
+
+Ensemble de macros de navigation dans le document en se basant sur les légendes de style `Légende` commençant par `Tableau` ou `Figure` :
+
+- `AllerAuTableauSuivant` / `AllerAuTableauPrecedent` — saute à la légende de tableau suivante/précédente.
+- `AllerAFigureSuivant` / `AllerAFigurePrecedent` — saute à la légende de figure suivante/précédente.
+- `AllerAuTableauSpecifique` / `AllerAFigureSpecifique` — affiche la liste de tous les tableaux (ou figures) du document et permet de naviguer directement vers celui choisi.
+
+**Utilisation :** lancer la macro correspondante depuis n'importe quel emplacement du document ; la vue se centre automatiquement sur l'élément trouvé.
+
+**Dépendance requise :** `AllerAuTableauSpecifique` et `AllerAFigureSpecifique` appellent un formulaire `UserFormListe` (avec une méthode `.Show` et `.GetChoix`) qui n'est pas inclus dans ce dépôt. Sans ce formulaire, seules les 4 macros de navigation simple (suivant/précédent) fonctionnent.
+
+**Prérequis :** le style de paragraphe des légendes doit s'appeler exactement `Légende` (style Word par défaut lors de l'insertion via `Insertion > Légende`).
+
+### InsererSectionCarte — Insertion d'une section carte A3
+
+**Fichier :** `InsererSectionCarte.bas` · **Sub :** `InsererSectionCarte`
+
+Insère, à l'emplacement du curseur, une section indépendante destinée à accueillir une carte en pleine page (format A3, mise en page 1 colonne, contenu centré), encadrée par deux sauts de section qui reviennent ensuite à la mise en page du rapport courant (2 colonnes). En-têtes, pieds de page et numérotation de page restent liés et continus avec le reste du document.
+
+**Utilisation :** placer le curseur à l'endroit où insérer la carte, lancer la macro, puis coller/insérer l'image dans la section créée (le curseur y est automatiquement repositionné en fin d'exécution).
+
+**Limite connue :** le nombre de colonnes du rapport (2) et de la section carte (1) est codé en dur dans la macro ; à adapter si votre mise en page de base diffère.
+
 ## Structure du dépôt
 
 ```
@@ -122,16 +151,32 @@ Exporte le document actif en PDF avec un contrôle simple à l'utilisateur :
 ├── ExportToPDF.bas             # Export PDF (logique)
 ├── frmExportPDF.frm            # Formulaire (code) associé à l'export PDF
 ├── frmExportPDF.frx            # Formulaire (ressources binaires, ne pas modifier manuellement)
+├── NaviguerTabOuFig.bas         # Navigation entre tableaux et figures
+├── InsererSectionCarte.bas      # Insertion d'une section carte A3
+├── taxonomy.dic                 # Dictionnaire personnalisé de termes taxonomiques
 └── README.md
 ```
 
 > ⚠️ `frmExportPDF.frx` est un fichier binaire généré par VBA (positions des contrôles, etc.). Il doit toujours accompagner `frmExportPDF.frm` lors de l'import/export, sous le même nom, dans le même dossier.
+
+## Dictionnaire personnalisé
+
+**Fichier :** `taxonomy.dic`
+
+Dictionnaire personnalisé pour le correcteur orthographique de Word, compilé à partir de GBIF-backbone, Catalogue of Life, ICTV, LPSN, MycoBank, Zoobank et World Flora Online. Permet d'éviter que les noms scientifiques (genres, espèces) soient signalés comme fautes par Word.
+
+Source : [taxonomy_dictionary de kbagge](https://github.com/kbagge/taxonomy_dictionary) (licence GNU GPLv3, incluse dans le fichier).
+
+**Installation :** `Fichier > Options > Vérification > Dictionnaires personnels > Ajouter`, puis sélectionner `taxonomy.dic`.
 
 ## Limitations connues
 
 - Ces macros ont été écrites pour du contenu en français et supposent un encodage spécifique ; certains caractères accentués présents dans le code source d'origine peuvent apparaître mal encodés selon l'éditeur utilisé pour ouvrir les `.bas`. Cela n'affecte pas l'exécution dans l'éditeur VBA de Word.
 - Les macros de coloration (`Col*`) opèrent sur la colonne entière contenant la cellule sélectionnée, et non uniquement sur la sélection elle-même.
 - `ExportToPDF` dépend de `Application.FileDialog(msoFileDialogSaveAs)`, disponible uniquement sur les versions bureau de Word (Windows/Mac), pas sur Word Online.
+- `NaviguerTabOuFig` (macros `*Specifique`) dépend d'un formulaire `UserFormListe` non fourni dans ce dépôt.
+- `InsererSectionCarte` suppose une mise en page de rapport en 2 colonnes ; le nombre de colonnes est à adapter en dur dans le code si nécessaire.
+- `taxonomy.dic` est distribué sous licence GNU GPLv3, indépendamment de la licence choisie pour les macros de ce dépôt ; conservez la mention de licence en tête du fichier.
 
 ## Licence
 
